@@ -19,6 +19,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Modules\UserAccess\src\UserAccess.Infrastructure\UserAccess.Infrastructure.csproj" />
+    <ProjectReference Include="..\Modules\UserAccess\src\UserAccess.Module\UserAccess.Module.csproj" />
   </ItemGroup>
 
 </Project>

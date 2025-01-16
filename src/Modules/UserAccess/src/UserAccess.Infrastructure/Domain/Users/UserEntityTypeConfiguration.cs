@@ -23,7 +23,7 @@ internal class UserEntityTypeConfiguration : IEntityTypeConfiguration<User>
         builder.Property<string>(x => x.LastName).HasColumnName("LastName");
         builder.Property<string>(x => x.Name).HasColumnName("Name");
 
-        builder.OwnsMany<UserRole>(x => x.Roles, b =>
+        builder.OwnsMany(x => x.Roles, b =>
         {
             b.WithOwner().HasForeignKey("UserId");
             b.ToTable("UserRoles", SchemaName);

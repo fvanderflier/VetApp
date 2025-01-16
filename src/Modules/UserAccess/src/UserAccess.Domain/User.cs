@@ -1,6 +1,4 @@
-﻿using System.Net.Http.Headers;
-
-using BuildingBlocks.Domain.SeedWork;
+﻿using BuildingBlocks.Domain.SeedWork;
 
 using UserAccess.Domain.Events;
 

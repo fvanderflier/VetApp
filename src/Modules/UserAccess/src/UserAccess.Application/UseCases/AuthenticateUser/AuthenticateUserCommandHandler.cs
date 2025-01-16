@@ -5,7 +5,7 @@ using UserAccess.Domain.Exceptions;
 
 namespace UserAccess.Application.UseCases.AuthenticateUser;
 
-public class AuthenticateUserCommandHandler(
+public sealed class AuthenticateUserCommandHandler(
     IUserRepository users,
     IPasswordManager passwordManager,
     ITokenManager tokenManager) : ICommandHandler<AuthenticateUserCommand, AuthenticationResultDto>
@@ -23,8 +23,8 @@ public class AuthenticateUserCommandHandler(
             throw new IncorrectUserCredentialsException();
         }
 
-        var token = tokenManager.CreateTokenForUserAsync(user.Id.Value.ToString(), user.Email, user.Roles.First().Value); // just get first for now
-        
+        var token = tokenManager.CreateTokenForUserAsync(user.Id.Value.ToString(), user.Email, user.Roles.First().Value); // just get first role for now
+
         return new AuthenticationResultDto
         {
             AccessToken = token,

@@ -7,7 +7,7 @@ using Microsoft.IdentityModel.Tokens;
 
 using UserAccess.Application.Contracts;
 
-namespace Microsoft.Extensions.DependencyInjection;
+namespace UserAccess.Infrastructure;
 
 public class TokenManager(IConfiguration configuration) : ITokenManager
 {

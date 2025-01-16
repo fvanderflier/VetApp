@@ -1,3 +1,5 @@
+using UserAccess.Module;
+
 using VetApp.Api.Configuration.Extensions;
 
 internal class Program
@@ -6,7 +8,7 @@ internal class Program
     {
         var builder = WebApplication.CreateBuilder(args);
         builder.Services.AddControllers();
-        builder.Services.AddSwaggerDocumentation();
+        builder.Services.AddSwaggerDocumentation(builder.Configuration);
 
         // Modules
         builder.Services.AddUserAccessModule(builder.Configuration);
@@ -18,12 +20,12 @@ internal class Program
         if (app.Environment.IsDevelopment())
         {
             app.MapOpenApi();
-            app.UseSwaggerDocumentation();
+            app.UseSwaggerDocumentation(builder.Configuration);
         }
-
+        
         app.UseHttpsRedirection();
 
-        app.UseUserAccessModule();
+        app.UseUserAccessModule(app.Environment);
 
         app.Run();
     }

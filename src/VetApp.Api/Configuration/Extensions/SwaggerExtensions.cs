@@ -6,16 +6,17 @@ namespace VetApp.Api.Configuration.Extensions;
 
 internal static class SwaggerExtensions
 {
-    internal static IServiceCollection AddSwaggerDocumentation(this IServiceCollection services)
+    internal static IServiceCollection AddSwaggerDocumentation(this IServiceCollection services, IConfiguration configuration)
     {
+        var apiName = $"{configuration.GetSection("AppOptions:Name").Value} API";
         services.AddSwaggerGen(options =>
         {
             options.SwaggerDoc("v1",
                 new OpenApiInfo
                 {
-                    Title = "MyMeetings API",
+                    Title = apiName,
                     Version = "v1",
-                    Description = "MyMeetings API for modular monolith .NET application."
+                    Description = $"{apiName} for modular monolith .NET application."
                 });
             options.CustomSchemaIds(t => t.ToString());
 
@@ -51,11 +52,12 @@ internal static class SwaggerExtensions
         return services;
     }
 
-    internal static IApplicationBuilder UseSwaggerDocumentation(this IApplicationBuilder app)
+    internal static IApplicationBuilder UseSwaggerDocumentation(this IApplicationBuilder app, IConfiguration configuration)
     {
         app.UseSwagger();
 
-        app.UseSwaggerUI(c => { c.SwaggerEndpoint("/swagger/v1/swagger.json", "MyMeetings API"); });
+        var apiName = $"{configuration.GetSection("AppOptions:Name").Value} API";
+        app.UseSwaggerUI(c => { c.SwaggerEndpoint("/swagger/v1/swagger.json", apiName); });
 
         return app;
     }

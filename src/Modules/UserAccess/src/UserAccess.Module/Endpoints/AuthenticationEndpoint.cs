@@ -1,11 +1,13 @@
 ﻿using MediatR;
 
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 using UserAccess.Application.UseCases.AuthenticateUser;
 
-namespace VetApp.Api.Modules.UserAccess;
+namespace UserAccess.Module.Endpoints;
+
 
 [Route("user-access/[controller]")]
 [ApiController]
