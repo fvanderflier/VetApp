@@ -1,6 +1,6 @@
 ﻿using System.Reflection;
 
-namespace BuildingBlocks.SeedWork;
+namespace BuildingBlocks.Domain.SeedWork;
 
 public abstract class ValueObject : IEquatable<ValueObject>
 {

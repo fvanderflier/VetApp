@@ -1,8 +1,7 @@
-﻿namespace BuildingBlocks.SeedWork;
+﻿namespace BuildingBlocks.Domain.SeedWork;
 
-public class BaseDomainEvent : IDomainEvent
+public record BaseDomainEvent : IDomainEvent
 {
     public Guid Id => Guid.NewGuid();
-
     public DateTimeOffset OccurredOn => DateTimeOffset.Now;
 }

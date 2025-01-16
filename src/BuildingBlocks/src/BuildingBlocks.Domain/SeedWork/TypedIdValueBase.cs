@@ -1,4 +1,4 @@
-﻿namespace BuildingBlocks.SeedWork;
+﻿namespace BuildingBlocks.Domain.SeedWork;
 
 public abstract class TypedIdValueBase : IEquatable<TypedIdValueBase>
 {
