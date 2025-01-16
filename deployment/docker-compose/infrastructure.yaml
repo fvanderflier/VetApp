@@ -11,7 +11,20 @@ services:
       SA_PASSWORD: "r00t.R00T"
     volumes:
       - sql_data:/var/opt/mssql 
+        
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: rabbitmq
+    ports:
+      - "5672:5672"   # broker port
+      - "15672:15672" # web UI port
+    environment:
+      RABBITMQ_DEFAULT_USER: guest 
+      RABBITMQ_DEFAULT_PASS: guest
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq 
 
 volumes:
   sql_data:
     driver: local
+  rabbitmq_data:
