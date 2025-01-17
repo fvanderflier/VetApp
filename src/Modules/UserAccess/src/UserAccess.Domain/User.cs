@@ -89,7 +89,7 @@ public class User : Entity, IAggregateRoot
 
         Roles = [role];
 
-        this.AddDomainEvent(new UserCreatedDomainEvent(Id));
+        this.AddDomainEvent(new UserCreatedDomainEvent(Id, FirstName, LastName, Email));
     }
 
   

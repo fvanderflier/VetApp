@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 using UserAccess.Application.UseCases.AuthenticateUser;
+using UserAccess.Application.UseCases.CreateUser;
 
 namespace UserAccess.Module.Endpoints;
 
@@ -14,7 +15,7 @@ namespace UserAccess.Module.Endpoints;
 public class AuthController(IMediator mediator) : ControllerBase
 {
     [AllowAnonymous]
-    [HttpPost("")]
+    [HttpPost("login")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     public async Task<IActionResult> Login(AuthenticateUserCommand request)
     {
@@ -24,4 +25,16 @@ public class AuthController(IMediator mediator) : ControllerBase
 
         return Ok(result);
     }
+    
+    [Authorize]
+    [HttpPost("register")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    public async Task<IActionResult> Register(CreateUserCommand request)
+    {
+        var result = await mediator.Send(request);
+
+        return Ok(result);
+    }
 }
+
+

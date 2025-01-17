@@ -1,4 +1,5 @@
 ﻿using BuildingBlocks.Infrastructure.EFCore;
+using BuildingBlocks.Infrastructure.MassTransit;
 
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -23,6 +24,8 @@ public static class ModuleExtensions
         
         services.AddTransient<IUserRepository, UserRepository>();
 
+        services.AddMassTransitForModule();
+        
         return services;
     }
 }

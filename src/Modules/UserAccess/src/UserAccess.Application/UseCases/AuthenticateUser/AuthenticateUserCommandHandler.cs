@@ -12,7 +12,7 @@ public sealed class AuthenticateUserCommandHandler(
 {
     public async Task<AuthenticationResultDto> Handle(AuthenticateUserCommand request, CancellationToken cancellationToken)
     {
-        var user = await users.GetUserByEmail(request.Email);
+        var user = await users.GetUserByEmail(request.Email, cancellationToken);
         if (user is null)
         {
             throw new IncorrectUserCredentialsException();
