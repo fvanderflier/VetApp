@@ -7,9 +7,12 @@ internal class Program
     public static void Main(string[] args)
     {
         var builder = WebApplication.CreateBuilder(args);
+        
         builder.Services.AddControllers();
         builder.Services.AddSwaggerDocumentation(builder.Configuration);
 
+        builder.Services.AddJwtAuthentication(builder.Configuration);
+        
         // Modules
         builder.Services.AddUserAccessModule(builder.Configuration);
         
