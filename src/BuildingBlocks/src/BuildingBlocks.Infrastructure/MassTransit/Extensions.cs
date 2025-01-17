@@ -1,14 +1,12 @@
 ﻿using MassTransit;
 
-using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace BuildingBlocks.Infrastructure.MassTransit;
 
-public class Extensions
+public static class Extensions
 {
-    public static IServiceCollection AddMassTransitForModule<TDbContext>(IServiceCollection services)
-        where TDbContext : DbContext
+    public static IServiceCollection AddMassTransitForModule(this IServiceCollection services)
     {
         services.AddMassTransit(busConfigurator =>
         {

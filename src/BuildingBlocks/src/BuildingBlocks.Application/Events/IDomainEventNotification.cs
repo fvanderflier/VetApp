@@ -1,10 +1,18 @@
-﻿using MediatR;
+﻿using BuildingBlocks.Domain.SeedWork;
+
+using MediatR;
 
 namespace BuildingBlocks.Application.Events;
 
-public interface IDomainEventNotification<out TEventType> : IDomainEventNotification
+public class DomainEventNotification<TDomainEvent> : IDomainEventNotification
+    where TDomainEvent : IDomainEvent
 {
-    TEventType DomainEvent { get; }
+    public TDomainEvent DomainEvent { get; }
+
+    public DomainEventNotification(TDomainEvent domainEvent)
+    {
+        DomainEvent = domainEvent;
+    }
 }
 
 public interface IDomainEventNotification : INotification;
