@@ -2,16 +2,16 @@
 
 public abstract class Entity
 {
-    private List<IDomainEvent>? _domainEvents;
+    private List<IDomainEvent> _domainEvents = [];
 
     /// <summary>
     /// Domain events occurred.
     /// </summary>
-    public IReadOnlyCollection<IDomainEvent>? DomainEvents => _domainEvents?.AsReadOnly();
+    public IReadOnlyCollection<IDomainEvent> DomainEvents => _domainEvents.AsReadOnly();
 
     public void ClearDomainEvents()
     {
-        _domainEvents?.Clear();
+        _domainEvents.Clear();
     }
 
     /// <summary>
@@ -20,8 +20,6 @@ public abstract class Entity
     /// <param name="domainEvent">Domain event.</param>
     protected void AddDomainEvent(IDomainEvent domainEvent)
     {
-        _domainEvents ??= [];
-
         this._domainEvents.Add(domainEvent);
     }
 

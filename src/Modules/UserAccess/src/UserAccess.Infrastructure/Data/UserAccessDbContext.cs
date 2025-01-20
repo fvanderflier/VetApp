@@ -4,25 +4,22 @@ using BuildingBlocks.Domain.SeedWork;
 using MediatR;
 
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Logging;
 
 using UserAccess.Domain;
 using UserAccess.Infrastructure.Domain.Users;
 
 namespace UserAccess.Infrastructure.Data;
 
-public class UserAccessDbContext(DbContextOptions options, ILoggerFactory loggerFactory, IMediator mediator) : DbContext(options)
+public class UserAccessDbContext(DbContextOptions<UserAccessDbContext> options, IMediator mediator) : DbContext(options)
 {
     public DbSet<User> Users { get; set; } = default!;
     
-    private readonly ILoggerFactory _loggerFactory = loggerFactory;
-
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.ApplyConfiguration(new UserEntityTypeConfiguration());
     }
 
-    public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = new CancellationToken())
+    public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
     {
          var count = await base.SaveChangesAsync(cancellationToken);
          

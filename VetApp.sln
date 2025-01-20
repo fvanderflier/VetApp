@@ -57,6 +57,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 	ProjectSection(SolutionItems) = preProject
 		.editorconfig = .editorconfig
 		.gitignore = .gitignore
+		scripts\ModuMigrate.ps1 = scripts\ModuMigrate.ps1
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "deployment", "deployment", "{D19E8215-5002-47E8-A8B1-6EFF7F802CA9}"
@@ -85,6 +86,8 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UserAccess.Contracts", "src\Modules\UserAccess\src\UserAccess.Contracts\UserAccess.Contracts.csproj", "{34B7564F-E610-44EA-8BCF-2D8249EE782E}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BuildingBlocks.Module", "src\BuildingBlocks\src\BuildingBlocks.Module\BuildingBlocks.Module.csproj", "{563D5AAC-45C0-4A83-A89E-62F2CF593817}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Ambulance.Module", "src\Modules\Ambulance\src\Ambulance.Module\Ambulance.Module.csproj", "{3D55E96B-88A8-4428-A780-021238465D08}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -180,6 +183,10 @@ Global
 		{563D5AAC-45C0-4A83-A89E-62F2CF593817}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{563D5AAC-45C0-4A83-A89E-62F2CF593817}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{563D5AAC-45C0-4A83-A89E-62F2CF593817}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3D55E96B-88A8-4428-A780-021238465D08}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3D55E96B-88A8-4428-A780-021238465D08}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3D55E96B-88A8-4428-A780-021238465D08}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3D55E96B-88A8-4428-A780-021238465D08}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -221,6 +228,7 @@ Global
 		{E4273F58-9349-48D0-851F-0C7B4C1D2FCD} = {C9001957-7A3A-406F-9BB9-9EB2B2A14455}
 		{34B7564F-E610-44EA-8BCF-2D8249EE782E} = {C9001957-7A3A-406F-9BB9-9EB2B2A14455}
 		{563D5AAC-45C0-4A83-A89E-62F2CF593817} = {34D4CC5A-868F-45B9-B82E-F41CF0ED8348}
+		{3D55E96B-88A8-4428-A780-021238465D08} = {D1BE8AA9-BC72-46CA-97D0-28E5C19E6058}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {D77DF161-92DE-4DB4-BCC3-38F59EBD97D8}

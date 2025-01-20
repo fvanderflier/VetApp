@@ -15,7 +15,7 @@ public sealed class UserCreatedEventHandler(IBus messageBus) : INotificationHand
         var @event = notification.DomainEvent;
         var eventMessage = new UserCreated()
         {
-            FirstName = @event.FirstName, LastName = @event.LastName, UserId = @event.UserId.Value
+            FirstName = @event.FirstName, LastName = @event.LastName, UserId = @event.UserId.Value, Email = @event.Email
         };
         
         await messageBus.Publish(eventMessage, cancellationToken);

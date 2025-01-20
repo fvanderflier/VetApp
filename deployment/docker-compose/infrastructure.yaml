@@ -23,8 +23,23 @@ services:
       RABBITMQ_DEFAULT_PASS: guest
     volumes:
       - rabbitmq_data:/var/lib/rabbitmq 
+        
+  seq:
+    image: datalust/seq:latest
+    container_name: seq
+    ports:
+      - 5341:5341
+      - 8081:80
+    environment:
+      ACCEPT_EULA: "Y"
+      SEQ_API_KEY: "your_api_key_here" # (Optional) Set a default API key for log ingestion
+    volumes:
+      - seq_data:/data 
+      - seq_logs:/logs 
 
 volumes:
   sql_data:
     driver: local
   rabbitmq_data:
+  seq_data:
+  seq_logs:

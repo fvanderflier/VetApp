@@ -1,0 +1,16 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net9.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\..\..\..\BuildingBlocks\src\BuildingBlocks.Module\BuildingBlocks.Module.csproj" />
+      <ProjectReference Include="..\..\..\UserAccess\src\UserAccess.Contracts\UserAccess.Contracts.csproj" />
+      <ProjectReference Include="..\Ambulance.Application\Ambulance.Application.csproj" />
+      <ProjectReference Include="..\Ambulance.Infrastructure\Ambulance.Infrastructure.csproj" />
+    </ItemGroup>
+
+</Project>
